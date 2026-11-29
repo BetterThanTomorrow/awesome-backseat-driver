@@ -1,0 +1,12 @@
+{
+  "name" : "repl-ui",
+  "description" : "Live UI work through the REPL: mocks of proposed screens that the running app draws with its own data, and notes drawn on the live UI to explore it together with the human, whatever library renders it.",
+  "version" : "0.1.0",
+  "keywords" : [ "clojure", "clojurescript", "repl", "interactive-programming", "calva", "backseat-driver" ],
+  "author" : {
+    "name" : "BetterThanTomorrow"
+  },
+  "repository" : "https://github.com/BetterThanTomorrow/awesome-backseat-driver",
+  "license" : "MIT",
+  "skills" : [ "./skills/repl-ui-mocks", "./skills/repl-ui-coexploration" ]
+}

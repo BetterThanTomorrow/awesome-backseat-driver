@@ -1,0 +1,12 @@
+{
+  "author" : {
+    "name" : "BetterThanTomorrow"
+  },
+  "description" : "Live UI work through the REPL: mocks of proposed screens that the running app draws with its own data, and notes drawn on the live UI to explore it together with the human, whatever library renders it.",
+  "keywords" : [ "clojure", "clojurescript", "repl", "interactive-programming", "calva", "backseat-driver" ],
+  "license" : "MIT",
+  "name" : "repl-ui",
+  "repository" : "https://github.com/BetterThanTomorrow/awesome-backseat-driver",
+  "skills" : "./skills/",
+  "version" : "0.1.0"
+}

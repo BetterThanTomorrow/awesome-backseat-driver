@@ -131,6 +131,8 @@
 
 (def public-remote "public")
 
+(def private-remote "private")
+
 (def public-repo "BetterThanTomorrow/awesome-backseat-driver")
 
 (defn git-rev-parse
@@ -169,7 +171,7 @@
 
 (defn collect-publish-errors
   "Returns precondition error strings for a local publish."
-  [{:keys [branch clean? has-public? public-master-in-history? unreleased]}]
+  [{:keys [branch clean? has-public? has-private? public-master-in-history? unreleased]}]
   (cond-> []
     (not= branch "next")
     (conj (str "Must be on 'next' branch (currently on '" branch "')"))
@@ -177,6 +179,8 @@
     (conj "Working directory is not clean")
     (not has-public?)
     (conj "Missing 'public' git remote (BetterThanTomorrow/awesome-backseat-driver)")
+    (not has-private?)
+    (conj "Missing 'private' git remote (PEZ/awesome-backseat-driver)")
     (not public-master-in-history?)
     (conj "public/master is not in this branch's history; merge it before publishing")
     (empty? unreleased)
@@ -398,7 +402,7 @@
     ((requiring-resolve 'cursor-plugin/generate-cursor-plugins!))
     ((requiring-resolve 'claude-plugin/generate-claude-plugins!))
     (git-commit-all! (str "Bump version to v" next-version))
-    (p/shell "git" "push" "origin" "next")
+    (p/shell "git" "push" private-remote "next")
     (println (str "Published v" version " to public master. Private next is v" next-version "."))
     sha))
 
@@ -417,6 +421,7 @@
                 {:branch branch
                  :clean? clean?
                  :has-public? (git-has-remote? public-remote)
+                 :has-private? (git-has-remote? private-remote)
                  :public-master-in-history? public-master-in-history?
                  :unreleased unreleased})]
     (if (seq errors)
@@ -428,7 +433,7 @@
       (if dry-run
         (do
           (print-publish-plan version next-version unreleased)
-          (println "[dry-run] Would promote tree to public master, tag, create GitHub release, merge back, bump private next, and push origin."))
+          (println "[dry-run] Would promote tree to public master, tag, create GitHub release, merge back, bump private next, and push it to the private remote."))
         (if (confirm-publish?)
           (publish-release! version next-version)
           (println "Aborted."))))))

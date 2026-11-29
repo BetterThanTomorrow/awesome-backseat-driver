@@ -1,12 +1,12 @@
 {
   "name" : "babashka",
-  "description" : "Babashka scripting and bb.edn task skills for idiomatic Babashka development.",
-  "version" : "0.1.4",
+  "description" : "Babashka scripting, bb.edn tasks, and bbg: global Babashka tasks you run from any folder, with commands for running a project's branches side by side in worktrees.",
+  "version" : "0.1.5",
   "keywords" : [ "clojure", "repl", "interactive-programming", "calva", "backseat-driver" ],
   "author" : {
     "name" : "BetterThanTomorrow"
   },
   "repository" : "https://github.com/BetterThanTomorrow/awesome-backseat-driver",
   "license" : "MIT",
-  "skills" : [ "./skills/babashka", "./skills/babashka-tasks" ]
+  "skills" : [ "./skills/babashka", "./skills/babashka-tasks", "./skills/bbg" ]
 }

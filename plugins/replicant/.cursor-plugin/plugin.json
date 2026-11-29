@@ -1,0 +1,12 @@
+{
+  "author" : {
+    "name" : "BetterThanTomorrow"
+  },
+  "description" : "Building views with Replicant through an agent and the REPL: views as functions of data, event handlers and life-cycle hooks as data, keys and their traps, view tests that read the hiccup, and redefining views in a running app.",
+  "keywords" : [ "clojure", "repl", "interactive-programming", "calva", "backseat-driver" ],
+  "license" : "MIT",
+  "name" : "replicant",
+  "repository" : "https://github.com/BetterThanTomorrow/awesome-backseat-driver",
+  "skills" : "./skills/",
+  "version" : "0.1.0"
+}

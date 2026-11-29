@@ -1,0 +1,11 @@
+{
+  "author" : {
+    "name" : "BetterThanTomorrow"
+  },
+  "description" : "The Uniflow action and effect loop for ClojureScript, Squint and SCI programs, in a browser app with a view or in a program without one, such as a VS Code extension.",
+  "keywords" : [ "clojure", "repl", "interactive-programming", "calva", "backseat-driver" ],
+  "license" : "MIT",
+  "name" : "uniflow",
+  "repository" : "https://github.com/BetterThanTomorrow/awesome-backseat-driver",
+  "version" : "0.1.0"
+}

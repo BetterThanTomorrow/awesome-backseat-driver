@@ -235,15 +235,14 @@ Dedicated skills exist for **Squint** and **Babashka** — load them for operati
 | Feature | JVM Clojure | SCI | Squint | ClojureScript |
 |---|---|---|---|---|
 | Keywords | true keywords | true keywords | strings | true keywords |
-| Async unwrap | threads / `core.async` | `await` (not `js-await`) | `js-await` (both work, convention) | `core.async` / promesa |
+| Async unwrap | threads / futures / `core.async` (`await` is for agents) | `^:async` + `await` | `^:async` + `await` (`js-await` is the older spelling) | `^:async` + `await` from 1.12.145; before that shadow-cljs' `js-await`, `core.async` or promesa |
 | Data conversion | native Clojure | native Clojure | JS-native (not `js->clj`/`clj->js`) | `clj->js` / `js->clj` |
 | Mutability | immutable | immutable | JS objects (shallow-copy semantics) | immutable |
 | Macros | full `defmacro` | full `defmacro` | compile-time only | `:require-macros` from `.clj` |
 
 ### Critical Constraints
 
-- **SCI async**: in SCI environments, use `await`. `js-await` is Squint-specific and does not resolve in SCI.
-- **Squint async**: in Squint, use `js-await` by convention. Bare `await` also works (REPL-verified) but `js-await` distinguishes Squint code from SCI code.
+- **Async**: ClojureScript 1.12.145 and later, SCI and Squint mark a function `^:async` and write `(await expr)` in it. SCI awaits only in the last form of the function's body, so several forms go in a `do`. `js-await` is Squint's older spelling and doesn't resolve in SCI. On the JVM, `await` is `clojure.core/await`, for agents. How each runtime awaits: `references/runtime-patterns.md`.
 - **Squint data**: `js->clj` and `clj->js` do not exist in Squint. Data is already JS-native. Calling them produces a `ReferenceError` at runtime.
 - **Squint keywords**: keywords compile to strings. `(= :status "status")` is `true`.
 - **SCI macros**: SCI implements the full Clojure macro system. LLM training data often describes SCI macros as limited — they are not. Write macros exactly as in Clojure.
@@ -256,7 +255,7 @@ Load dialect references from `references/` for operational depth per dialect.
 Load these from `references/` when the task needs operational depth:
 
 - [repl-workflows.md](references/repl-workflows.md) — Bug fix, failing test debug, safe refactoring, and TDD workflow templates. Load when: debugging, refactoring, or building solutions incrementally.
-- [runtime-patterns.md](references/runtime-patterns.md) — Async/promise control flow per runtime (ClojureScript/Squint/SCI/Scittle), stdin considerations, and RCF examples. Load when: working with promises, async across runtimes, feeding stdin from the REPL, or documenting code with Rich Comment Forms.
+- [runtime-patterns.md](references/runtime-patterns.md) — How each runtime awaits a promise, and async control flow per runtime (ClojureScript/Squint/SCI/Scittle), stdin considerations, and RCF examples. Load when: working with promises, async across runtimes, feeding stdin from the REPL, or documenting code with Rich Comment Forms.
 - [sci-dialect.md](references/sci-dialect.md) — REPL-verified SCI feature parity and differences vs Clojure. Covers Babashka, Scittle, Joyride, nbb, and other SCI-based environments. Load when: uncertain whether a Clojure feature works in SCI.
 - **Squint skill** — Full Squint development: compilation, REPL workflow, debugging, function availability, and core library gaps. Load when: writing Squint code or working with `squint.edn` projects.
 - [squint-dialect.md](references/squint-dialect.md) — Quick reference of essential Squint semantic differences. Covers the base when the Squint skill is not loaded. Points to the full Squint skill for operational depth.

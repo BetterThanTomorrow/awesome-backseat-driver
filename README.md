@@ -12,11 +12,16 @@ The minimal starter-pack, IMO, is the **clojure** and **clojure-editor** plugins
 <!-- plugins-table-start -->
 | Plugin | Description | Contents |
 |---|---|---|
-| [babashka](plugins/babashka/) | Babashka scripting and bb.edn task skills for idiomatic Babashka development. | Skills: [babashka](plugins/babashka/skills/babashka), [babashka-tasks](plugins/babashka/skills/babashka-tasks) |
+| [babashka](plugins/babashka/) | Babashka scripting, bb.edn tasks, and bbg: global Babashka tasks you run from any folder, with commands for running a project's branches side by side in worktrees. | Skills: [babashka](plugins/babashka/skills/babashka), [babashka-tasks](plugins/babashka/skills/babashka-tasks), [bbg](plugins/babashka/skills/bbg) |
 | [clojure](plugins/clojure/) | REPL-first Clojure development — general agent and skill for any dialect and runtime; pairs with clojure-editor for safe edit delegation. | Agent: [clojure](plugins/clojure/agents/clojure.md) · Skill: [clojure](plugins/clojure/skills/clojure) |
 | [clojure-editor](plugins/clojure-editor/) | Subagent for editing Clojure files using Backseat Driver structural editing tools. | Agents: [non-clojure-editor](plugins/clojure-editor/agents/non-clojure-editor.md), [clojure-editor](plugins/clojure-editor/agents/clojure-editor.md) |
+| [dev-workspace](plugins/dev-workspace/) | A dev workspace where one task starts everything for the human and the agents beside them, and REPL-driven work on a VS Code extension across its source window and Extension Development Host. | Skills: [automating-dev-workspaces](plugins/dev-workspace/skills/automating-dev-workspaces), [repl-driven-extension-dev](plugins/dev-workspace/skills/repl-driven-extension-dev) |
 | [epupp](plugins/epupp/) | Browser tampering and userscript development with Epupp (ClojureScript/Scittle in the browser). | Skill: [epupp](plugins/epupp/skills/epupp) |
+| [repl-ui](plugins/repl-ui/) | Live UI work through the REPL: mocks of proposed screens that the running app draws with its own data, and notes drawn on the live UI to explore it together with the human, whatever library renders it. | Skills: [repl-ui-mocks](plugins/repl-ui/skills/repl-ui-mocks), [repl-ui-coexploration](plugins/repl-ui/skills/repl-ui-coexploration) |
+| [replicant](plugins/replicant/) | Building views with Replicant through an agent and the REPL: views as functions of data, event handlers and life-cycle hooks as data, keys and their traps, view tests that read the hiccup, and redefining views in a running app. | Skill: [replicant](plugins/replicant/skills/replicant) |
+| [shadow-cljs](plugins/shadow-cljs/) | Working with a shadow-cljs build through its watch — reading its completion line, zero warnings, compiling through the watch, and the build's REPL runtimes. | Skill: [shadow-cljs](plugins/shadow-cljs/skills/shadow-cljs) |
 | [squint](plugins/squint/) | Squint ClojureScript development — compilation, REPL workflow, debugging, and tooling for squint.edn projects. | Skill: [squint](plugins/squint/skills/squint) |
+| [uniflow](plugins/uniflow/) | The Uniflow action and effect loop for ClojureScript, Squint and SCI programs, in a browser app with a view or in a program without one, such as a VS Code extension. | Skill: [uniflow](plugins/uniflow/skills/uniflow) |
 <!-- plugins-table-end -->
 
 ## Instructions

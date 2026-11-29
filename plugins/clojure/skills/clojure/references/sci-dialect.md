@@ -53,9 +53,9 @@ SCI on JavaScript runtimes (Scittle, Joyride, nbb) uses **Clojure semantics** wi
 ## Async in SCI
 
 - Mark functions `^:async` — they return Promises
-- Unwrap with `await` (bare — NOT `js-await`, that's Squint-specific)
+- Unwrap with `await` (bare — NOT `js-await`, which SCI doesn't resolve)
 - No top-level `await` — must be inside an `^:async` function
-- `doseq` with `await` works (unlike Squint)
+- Only the `await`s in the last body form are waited for — put a body of several forms in a `do`
 
 See [runtime-patterns.md](runtime-patterns.md) for detailed async patterns per runtime.
 

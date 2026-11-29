@@ -1,0 +1,12 @@
+{
+  "name" : "dev-workspace",
+  "description" : "A dev workspace where one task starts everything for the human and the agents beside them, and REPL-driven work on a VS Code extension across its source window and Extension Development Host.",
+  "version" : "0.1.0",
+  "keywords" : [ "clojure", "repl", "interactive-programming", "calva", "backseat-driver", "joyride", "vscode-extension" ],
+  "author" : {
+    "name" : "BetterThanTomorrow"
+  },
+  "repository" : "https://github.com/BetterThanTomorrow/awesome-backseat-driver",
+  "license" : "MIT",
+  "skills" : [ "./skills/automating-dev-workspaces", "./skills/repl-driven-extension-dev" ]
+}

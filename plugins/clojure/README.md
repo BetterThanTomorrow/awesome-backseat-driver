@@ -2,7 +2,7 @@
 
 REPL-first Clojure development — general agent and skill for any dialect and runtime; pairs with clojure-editor for safe edit delegation.
 
-Version: 0.1.7
+Version: 0.1.8
 
 ## Install in Claude Code
 

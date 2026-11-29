@@ -1,0 +1,12 @@
+{
+  "author" : {
+    "name" : "BetterThanTomorrow"
+  },
+  "description" : "Working with a shadow-cljs build through its watch — reading its completion line, zero warnings, compiling through the watch, and the build's REPL runtimes.",
+  "keywords" : [ "clojure", "clojurescript", "shadow-cljs", "repl", "interactive-programming", "calva", "backseat-driver" ],
+  "license" : "MIT",
+  "name" : "shadow-cljs",
+  "repository" : "https://github.com/BetterThanTomorrow/awesome-backseat-driver",
+  "skills" : "./skills/",
+  "version" : "0.1.0"
+}

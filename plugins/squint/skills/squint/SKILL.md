@@ -53,21 +53,12 @@ Maps are JS objects, vectors are JS arrays, sets are JS Sets. No persistent data
 - `(= a b)` on maps/vectors is reference equality, not structural
 - `assoc!` does NOT exist — use `assoc`
 
-### Async: `^:async` + `js-await`
+### Async
 
-- Mark functions with `^:async` metadata — they return Promises
-- Both `js-await` and bare `await` work (REPL-verified). Convention: use `js-await` in Squint code for clarity, since bare `await` is the SCI convention.
-- No top-level `js-await` — must be inside an `^:async` function
-- `doseq` does NOT properly await `js-await` calls — iterations fire concurrently
-- Use `loop`/`recur` for sequential async iteration
+How Squint awaits a promise, with `^:async` and `(await expr)`, is in the **clojure** skill, in the clojure plugin, under "Awaiting Promises" in `references/runtime-patterns.md`. What is Squint's own:
 
-```clojure
-(defn ^:async process-items! [items]
-  (loop [remaining items]
-    (when (seq remaining)
-      (js-await (handle-item! (first remaining)))
-      (recur (rest remaining)))))
-```
+- Squint's docs spell it `await` since 0.11.187, and accept `js-await` and `js/await` as older spellings. New code uses `await`. A project that already uses `js-await` keeps its spelling.
+- `(doseq [^:await x xs] ...)` iterates an async iterable with JavaScript's `for await`, from 0.16.213. `^:await` on the binding vector applies it to every binding.
 
 ### No `js->clj` / `clj->js`
 
@@ -146,7 +137,7 @@ When a runtime error does not match the source:
 
 ## Invariants
 
-- `js-await` by convention in Squint code (distinguishes from SCI's `await`)
+- `await` in new Squint code; a project that uses `js-await` keeps its spelling
 - Never use `js->clj`/`clj->js` — data is already JS-native
 - Check compiled output on mysterious runtime errors — the compiler does not catch missing functions
 - `contains?` for set membership — do not call sets as functions from variables

@@ -3,5 +3,4 @@
 .clj-kondo/cache/
 .lsp/cache/
 .calva/mcp-server/port
-agent-plans/
 node_modules/

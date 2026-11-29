@@ -32,7 +32,7 @@ bb.edn                          scripts/*.clj
 
 Tasks are thin. Modules hold logic.
 
-For setting up a global task system (tasks available from any directory), see [references/global-bbg-setup.md](references/global-bbg-setup.md).
+For a global task system, with tasks available from any directory, see the **bbg** skill.
 
 ## bb.edn Structure
 
@@ -175,11 +175,13 @@ compdef _bb_complete bb
 
 ```clojure
 ;; bb.edn — private helper task that emits CLI options for a given task
--task-options {:task (let [task-specs {"my-task" my-module/cli-spec}]
-                      (doseq [opt (-> (get task-specs (first *command-line-args*))
-                                      :coerce keys)]
+-task-options {:task (let [task-specs {"my-task" my-module/cli-spec}
+                          {:keys [spec coerce]} (get task-specs (first *command-line-args*))]
+                      (doseq [opt (keys (or spec coerce))]
                         (println (str "--" (name opt)))))}
 ```
+
+`(or spec coerce)` reads both shapes of a `cli-spec`: `{:spec {...}}`, and the shorter `{:coerce {...} :alias {...}}`.
 
 ### Agent-Friendly Output
 

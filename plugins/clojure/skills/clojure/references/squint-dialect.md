@@ -7,7 +7,7 @@ Essential Squint differences for agents that have loaded the Clojure skill but n
 - **Keywords are strings**: `:foo` → `"foo"`. `(= :status "status")` is `true`. No `keyword?`, no `name`.
 - **Data is JS-native**: maps are objects, vectors are arrays, sets are Sets. `assoc`/`update` return shallow copies (originals unchanged). `assoc!` does not exist.
 - **No `js->clj`/`clj->js`**: do not exist. Compile to bare calls that crash with `ReferenceError`.
-- **Async**: use `js-await` (convention). Bare `await` also works. `doseq` does not properly await — use `loop`/`recur`.
+- **Async**: `^:async` and `(await expr)`, as in ClojureScript and SCI. `js-await` is the older spelling, and still works. `doseq` awaits each item in turn. Details in [runtime-patterns.md](runtime-patterns.md).
 - **`nil` is `null`**: `nil?` returns true for both `null` and `undefined`. `identical?` distinguishes them.
 
 ## Frequent Pitfalls

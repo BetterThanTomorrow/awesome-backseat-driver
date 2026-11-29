@@ -7,6 +7,7 @@
                {:branch "next"
                 :clean? true
                 :has-public? true
+                :has-private? true
                 :public-master-in-history? true
                 :unreleased ["- Add skill"]}))))
 
@@ -16,7 +17,18 @@
              {:branch "next"
               :clean? true
               :has-public? true
+              :has-private? true
               :public-master-in-history? false
+              :unreleased ["- Add skill"]}))))
+
+(deftest collect-publish-errors-requires-private-remote
+  (is (some #(re-find #"'private'" %)
+            (pub/collect-publish-errors
+             {:branch "next"
+              :clean? true
+              :has-public? true
+              :has-private? false
+              :public-master-in-history? true
               :unreleased ["- Add skill"]}))))
 
 (deftest changelog-notes-extracts-version-section

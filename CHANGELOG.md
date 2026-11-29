@@ -4,6 +4,17 @@ Changes to Awesome Backseat Driver
 
 ## [Unreleased]
 
+## [1.0.20] - 2026-11-29
+
+- Add the bbg skill to the babashka plugin: global Babashka tasks set up from scratch, `bb-nrepl`, and worktree commands for running branches side by side. babashka-tasks hands setting up global tasks over to it
+- Add the shadow-cljs plugin: working with a build through its watch
+- Add the uniflow plugin: the Uniflow action and effect loop, for a browser app with Replicant and for a program without a view, such as a VS Code extension
+- Add the replicant plugin: building views with Replicant through an agent and the REPL
+- Add the repl-ui plugin: live mocks of a proposed screen, and notes drawn on a running UI
+- Add the dev-workspace plugin: automating a dev workspace, and REPL-driven work on a VS Code extension
+- Let the clojure skill teach how each runtime awaits a promise, including ClojureScript's own `await`
+- Let babashka-tasks' tab completion read the options of a `cli-spec` written either way, with `:coerce` or with `:spec`
+
 ## [1.0.19] - 2026-11-27
 
 - Add Claude Code plugin manifests, with Claude Code versions of the clojure-editor and non-clojure-editor agents

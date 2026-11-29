@@ -8,6 +8,10 @@
 
 The human publishes with `bb publish`. Agents do not push a release. Help maintain the Babashka publish task.
 
+## Plans and research
+
+Plans, findings and designs for this repo are kept out of it, since `bb publish` puts everything on `next` on the public `master`. They live in PEZ's private dev repo, at `backseat-driver-dev/plans/<slug>/`, one folder per piece of work, laid out as the `planning` and `comparing-ideas` skills describe.
+
 ## Manifests
 
 - Edit **Copilot** manifests and agents only: `.github/plugin/marketplace.json`, `plugins/*/.github/plugin/plugin.json`, and `plugins/*/agents/`.

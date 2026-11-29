@@ -2,14 +2,14 @@
   "metadata" : {
     "description" : "Clojure AI context plugins for GitHub Copilot, Cursor, and Claude Code — agents, skills, and workflows for REPL-first interactive programming with Calva Backseat Driver.",
     "pluginRoot" : "./plugins",
-    "version" : "1.0.19"
+    "version" : "1.0.20"
   },
   "name" : "awesome-backseat-driver",
   "owner" : {
     "name" : "BetterThanTomorrow"
   },
   "plugins" : [ {
-    "description" : "Babashka scripting and bb.edn task skills for idiomatic Babashka development.",
+    "description" : "Babashka scripting, bb.edn tasks, and bbg: global Babashka tasks you run from any folder, with commands for running a project's branches side by side in worktrees.",
     "name" : "babashka",
     "source" : "plugins/babashka"
   }, {
@@ -21,12 +21,32 @@
     "name" : "clojure-editor",
     "source" : "plugins/clojure-editor"
   }, {
+    "description" : "A dev workspace where one task starts everything for the human and the agents beside them, and REPL-driven work on a VS Code extension across its source window and Extension Development Host.",
+    "name" : "dev-workspace",
+    "source" : "plugins/dev-workspace"
+  }, {
     "description" : "Browser tampering and userscript development with Epupp (ClojureScript/Scittle in the browser).",
     "name" : "epupp",
     "source" : "plugins/epupp"
   }, {
+    "description" : "Live UI work through the REPL: mocks of proposed screens that the running app draws with its own data, and notes drawn on the live UI to explore it together with the human, whatever library renders it.",
+    "name" : "repl-ui",
+    "source" : "plugins/repl-ui"
+  }, {
+    "description" : "Building views with Replicant through an agent and the REPL: views as functions of data, event handlers and life-cycle hooks as data, keys and their traps, view tests that read the hiccup, and redefining views in a running app.",
+    "name" : "replicant",
+    "source" : "plugins/replicant"
+  }, {
+    "description" : "Working with a shadow-cljs build through its watch — reading its completion line, zero warnings, compiling through the watch, and the build's REPL runtimes.",
+    "name" : "shadow-cljs",
+    "source" : "plugins/shadow-cljs"
+  }, {
     "description" : "Squint ClojureScript development — compilation, REPL workflow, debugging, and tooling for squint.edn projects.",
     "name" : "squint",
     "source" : "plugins/squint"
+  }, {
+    "description" : "The Uniflow action and effect loop for ClojureScript, Squint and SCI programs, in a browser app with a view or in a program without one, such as a VS Code extension.",
+    "name" : "uniflow",
+    "source" : "plugins/uniflow"
   } ]
 }

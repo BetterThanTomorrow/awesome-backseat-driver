@@ -43,9 +43,10 @@ Human ⊗ AI ⊗ REPL
 λ diagnostics_verification.
   ∀edit_sequence:
   | BEFORE_first_edit: get_errors(file) → record_baseline
-  | AFTER_each_batch: read_response_diagnostics → compare_to_baseline
-  | new_error_introduced → fix_before_next_batch
-  | ¬proceed_to_next_batch_while_errors_from_previous_exist
+  | AFTER_each_batch: ∀file_result: read(`new-problems`) | `new-problems` ≡ problems_the_edits_brought | [] ≡ none
+  | `lint-note` ∈ file_result → get_errors(file) → compare_to_baseline
+  | new_problem_introduced → fix_before_next_batch
+  | ¬proceed_to_next_batch_while_problems_from_previous_exist
   | sequence_complete: get_errors(file) → zero_new_errors ∨ report_to_caller
 
 λ report.
